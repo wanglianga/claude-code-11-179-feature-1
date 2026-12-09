@@ -1,8 +1,8 @@
 {
-  "name": "street-dispatch-179-verify",
+  "name": "clarify-179-1-verify",
   "version": "1.0.0",
   "private": true,
-  "description": "题目 179 街区派送网页的 Playwright 端到端核验脚本（390x844 Chromium）",
+  "description": "题目 179-1 双件澄清页的 Playwright 端到端核验（390x844 Chromium 触屏 + 宽屏离线复核）",
   "scripts": {
     "verify": "node verify.cjs"
   },

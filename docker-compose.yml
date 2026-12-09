@@ -1,15 +1,14 @@
 services:
-  street-dispatch:
+  clarify-179-1:
     build:
       context: .
       dockerfile: Dockerfile
-    image: street-dispatch-179:latest
-    container_name: street-dispatch-179
+    image: clarify-179-1:latest
+    container_name: clarify-179-1
     ports:
       - "8080:8080"
     restart: unless-stopped
     environment:
-      # 服务器默认即该配置，显式列出便于调整
       PYTHONUNBUFFERED: "1"
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=2)"]

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>门牌分拆双件澄清页</title>
+<style>
+  :root { --ink:#1c2430; --line:#94a3b8; --accent:#b91c1c; --ok:#15803d; --warn:#a16207; }
+  * { box-sizing: border-box; }
+  body {
+    font: 15px/1.5 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: var(--ink); margin: 0; padding: 10px 12px 28px;
+    max-width: 760px; margin-inline: auto; background: #f8fafc;
+  }
+  h1 { font-size: 18px; margin: 6px 0 8px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .badge {
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: 3px 10px; background: #fff; font-size: 13px;
+  }
+  .badge strong { font-variant-numeric: tabular-nums; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  button, a.nav {
+    font: inherit; padding: 8px 12px; border-radius: 8px;
+    border: 1px solid #475569; background: #fff; color: var(--ink);
+    text-decoration: none; cursor: pointer; min-height: 40px;
+  }
+  button:active { background: #e2e8f0; }
+  button[aria-pressed="true"] { background: #1e293b; color: #fff; }
+  a.nav { display: inline-flex; align-items: center; }
+  #stage-wrap { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 8px; }
+  #stage {
+    position: relative; width: 300px; height: 240px; margin: 0 auto;
+    /* 关键：把缩放手势留给页面处理，浏览器不做默认 pinch 缩放/滚动 */
+    touch-action: none; user-select: none; -webkit-user-select: none;
+  }
+  #view {
+    display: block; width: 300px; height: 240px;
+    /* backing store 固定 300×240 = 72,000 原生像素，不随设备 DPR 放大 */
+    background: #eef2f7; border-radius: 4px;
+  }
+  #hint { font-size: 12px; color: #475569; text-align: center; margin-top: 6px; min-height: 18px; }
+  output {
+    display: block; margin-top: 10px; padding: 10px 12px; border-radius: 8px;
+    background: #fff; border: 1px solid var(--line); min-height: 42px;
+  }
+  output.reviewable { border-color: var(--ok); background: #f0fdf4; color: var(--ok); font-weight: 600; }
+  output.pending { border-color: var(--warn); background: #fffbeb; color: var(--warn); font-weight: 600; }
+  #metrics { font-size: 12px; color: #475569; margin-top: 8px; font-variant-numeric: tabular-nums; }
+  .corner-list { margin: 6px 0 0; padding-left: 18px; font-size: 13px; }
+  .corner-list li { font-variant-numeric: tabular-nums; }
+  @media print {
+    .toolbar, a.nav, #hint, #metrics { display: none; }
+    body { background: #fff; }
+  }
+</style>
+</head>
+<body>
+  <h1>门牌分拆 · 双件澄清标注</h1>
+  <div class="badges">
+    <span class="badge">件号：<strong id="badge-item">—</strong></span>
+    <span class="badge">照片版次：<strong id="badge-version">—</strong></span>
+    <span class="badge">原图：<strong id="badge-photo">—</strong></span>
+    <span class="badge">图面原生像素：<strong id="badge-canvas">—</strong></span>
+  </div>
+
+  <div class="toolbar">
+    <button id="zoom" type="button">缩放 1.00×</button>
+    <button id="rotate" type="button">旋转 90°</button>
+    <button id="replace" type="button">改用重拍版</button>
+    <button id="proxy" type="button">只有代答</button>
+    <button id="approve" type="button">复核当前证据</button>
+    <button id="export" type="button">导出证据</button>
+    <a class="nav" id="other" href="?item=B">切换另一件</a>
+  </div>
+
+  <div id="stage-wrap">
+    <div id="stage">
+      <canvas id="view" width="300" height="240" aria-label="门牌照片标注区，触点即记录原图四角坐标"></canvas>
+    </div>
+    <div id="hint">在图上连续点出四个门牌角；旋转/缩放后坐标仍按原图像素记录</div>
+    <ol class="corner-list" id="corner-list"></ol>
+  </div>
+
+  <output id="status">载入中…</output>
+  <div id="metrics"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

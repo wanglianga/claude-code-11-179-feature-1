@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>门牌证据 · 乙件（B）· 原片 v1</title>
+<style>
+  body { font: 15px/1.6 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; margin: 0; padding: 24px; color:#1c2430; }
+  .card { max-width: 980px; margin: 0 auto; border:1px solid #94a3b8; border-radius:12px; padding:20px 24px; background:#fff; }
+  dl { display:grid; grid-template-columns: 110px 1fr; gap:4px 12px; margin:8px 0 16px; }
+  dt { font-weight:600; color:#475569; } dd { margin:0; word-break:break-all; }
+  svg { width:100%; max-width:720px; height:auto; border:1px solid #cbd5e1; border-radius:8px; background:#eef2f7; }
+  table { border-collapse:collapse; margin-top:14px; font-size:13px; width:100%; }
+  th, td { border:1px solid #cbd5e1; padding:5px 8px; text-align:left; }
+  code { font-size:12px; }
+  .verdict { display:inline-block; padding:4px 12px; border-radius:999px; font-weight:600; }
+  .reviewable { background:#f0fdf4; color:#15803d; border:1px solid #15803d; }
+  .pending { background:#fffbeb; color:#a16207; border:1px solid #a16207; }
+</style>
+</head>
+<body>
+<main class="card" id="evidence-card"
+      data-item="B" data-version="1"
+      data-image-hash="281be234c22ff05bc33953102c3676e6fb9bcb37d57301ae8a7c44634e964b2e" data-status="reviewable">
+  <h1>门牌分拆 · 澄清证据（离线单文件）</h1>
+  <dl>
+    <dt>件号</dt><dd id="identity-item">乙件（编号 B）</dd>
+    <dt>照片版次</dt><dd id="identity-version">原片 v1（version=1）</dd>
+    <dt>原图文件</dt><dd><code>./photo-B-1.png</code></dd>
+    <dt>原图 sha256</dt><dd><code id="image-hash">281be234c22ff05bc33953102c3676e6fb9bcb37d57301ae8a7c44634e964b2e</code></dd>
+    <dt>原图尺寸</dt><dd>240 × 120 像素（完整原图已内嵌，未裁切）</dd>
+    <dt>生成时间</dt><dd>2026-12-09T05:54:33.304Z</dd>
+    <dt>复核结论</dt><dd><span class="verdict reviewable" id="verdict">可复核 — 四角已齐且坐标绑定本版原图，可复核</span></dd>
+  </dl>
+  <svg id="evidence-svg" viewBox="0 0 240 120" role="img" aria-label="原图与四角轮廓">
+    <image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPAAAAB4CAIAAABD1OhwAAABXElEQVR4nO3SUQkAIBTAwJfJnEYxpCUEYRxcgH1s1j6QMd8L4CFDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphibF0KQYmhRDk2JoUgxNiqFJMTQphiblAt3VHlLP6iIpAAAAAElFTkSuQmCC" width="240" height="120"/>
+    <polygon id="outline" points="30,25 120,25 120,100 30,100" fill="rgba(220,38,38,0.12)" stroke="#dc2626" stroke-width="1.6"/>
+    <circle cx="30" cy="25" r="2.6" fill="#dc2626"/><text x="33" y="22" font-size="7" fill="#dc2626">1</text><circle cx="120" cy="25" r="2.6" fill="#dc2626"/><text x="123" y="22" font-size="7" fill="#dc2626">2</text><circle cx="120" cy="100" r="2.6" fill="#dc2626"/><text x="123" y="97" font-size="7" fill="#dc2626">3</text><circle cx="30" cy="100" r="2.6" fill="#dc2626"/><text x="33" y="97" font-size="7" fill="#dc2626">4</text>
+  </svg>
+  <table>
+    <thead><tr><th>角点</th><th>原图 x</th><th>原图 y</th><th>绑定原图哈希</th></tr></thead>
+    <tbody>
+      <tr><td>角 1</td><td>30</td><td>25</td>
+      <td><code>281be234c22ff05bc33953102c3676e6fb9bcb37d57301ae8a7c44634e964b2e</code></td></tr>
+      <tr><td>角 2</td><td>120</td><td>25</td>
+      <td><code>281be234c22ff05bc33953102c3676e6fb9bcb37d57301ae8a7c44634e964b2e</code></td></tr>
+      <tr><td>角 3</td><td>120</td><td>100</td>
+      <td><code>281be234c22ff05bc33953102c3676e6fb9bcb37d57301ae8a7c44634e964b2e</code></td></tr>
+      <tr><td>角 4</td><td>30</td><td>100</td>
+      <td><code>281be234c22ff05bc33953102c3676e6fb9bcb37d57301ae8a7c44634e964b2e</code></td></tr>
+    </tbody>
+  </table>
+</main>
+</body>
+</html>
