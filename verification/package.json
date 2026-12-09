@@ -1,0 +1,12 @@
+{
+  "name": "street-dispatch-179-verify",
+  "version": "1.0.0",
+  "private": true,
+  "description": "题目 179 街区派送网页的 Playwright 端到端核验脚本（390x844 Chromium）",
+  "scripts": {
+    "verify": "node verify.cjs"
+  },
+  "dependencies": {
+    "playwright": "1.65.1"
+  }
+}

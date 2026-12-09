@@ -1,0 +1,19 @@
+services:
+  street-dispatch:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: street-dispatch-179:latest
+    container_name: street-dispatch-179
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    environment:
+      # 服务器默认即该配置，显式列出便于调整
+      PYTHONUNBUFFERED: "1"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 2s
